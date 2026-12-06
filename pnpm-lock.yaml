@@ -1490,7 +1490,7 @@ packages:
     hasBin: true
 
   langium-fuzz@file:packages/language/vendor/langium-fuzz-0.1.0.tgz:
-    resolution: {integrity: sha512-8Ngvlb6LNN3F6Mh8lRD+UFVq7zE/tMc9KK5fEdPzcjyvqk6T6vq5H9dz2QmZWX5t7gAUmsnUDUiaZWe3I2fORg==, tarball: file:packages/language/vendor/langium-fuzz-0.1.0.tgz}
+    resolution: {integrity: sha512-6OcjWuxI5AtEARzjZlt0W/WTKSUubqZw+Yg0WKv0WtwxTdOF1yuE/jeFdB9mbw+UlG+Ol2jDhZrPuLxYDm8/kg==, tarball: file:packages/language/vendor/langium-fuzz-0.1.0.tgz}
     version: 0.1.0
     engines: {node: ^22.22.2 || ^24.15.0 || >=26}
     peerDependencies:
