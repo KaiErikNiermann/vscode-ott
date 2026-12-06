@@ -76,6 +76,16 @@ describe('root and suffix splitting', () => {
 });
 
 describe('per-file collection', () => {
+    test.each([
+        ['an extends with no module', 'extends\nmetavar termvar, x ::='],
+        ['a renaming with no target', "module m\nextends n renaming a as\nmetavar termvar, x ::="],
+    ])('still collects the file after %s', async (_name, text) => {
+        const doc = await parse(text);
+        expect(doc.parseResult.parserErrors).not.toHaveLength(0);
+        const f = collectFileSymbols(doc.parseResult.value, 'a.ott');
+        expect(f.declarations.map(d => d.root)).toContain('termvar');
+    });
+
     test('metavars, indexvars, nonterminals and their synonyms', async () => {
         const f = await symbolsOf('a.ott', [
             'metavar termvar, x, y ::=',

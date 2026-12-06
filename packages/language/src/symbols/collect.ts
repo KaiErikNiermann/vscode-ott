@@ -125,13 +125,19 @@ function importsOf(
     decls: SourceFile['header'], type: 'ExtendsDecl' | 'ImportsDecl',
 ): ImportDecl[] {
     const out: ImportDecl[] = [];
+    // Error recovery leaves a half-typed `extends` or `renaming a as` with
+    // its names undefined, though the AST types say string; skip those
+    // rather than lose the whole file's symbols.
     for (const decl of decls ?? []) {
         if (decl.$type !== type) continue;
+        const module = decl.module as string | undefined;
+        if (module === undefined) continue;
         const renamings = new Map<string, string>();
         for (const r of decl.renaming?.renamings ?? []) {
-            renamings.set(dequote(r.from), dequote(r.to));
+            const { from, to } = r as { from?: string; to?: string };
+            if (from !== undefined && to !== undefined) renamings.set(dequote(from), dequote(to));
         }
-        out.push({ module: dequote(decl.module), renamings });
+        out.push({ module: dequote(module), renamings });
     }
     return out;
 }
