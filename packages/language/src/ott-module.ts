@@ -45,7 +45,7 @@ export type OttServices = LangiumServices & OttAddedServices
  */
 export const OttModule: Module<OttServices, PartialLangiumServices & OttAddedServices> = {
     validation: {
-        OttValidator: () => new OttValidator(),
+        OttValidator: services => new OttValidator(services),
     },
     symbols: {
         SymbolIndex: services => new OttSymbolIndex(services.shared),

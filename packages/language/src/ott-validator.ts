@@ -1,10 +1,12 @@
-import type { ValidationAcceptor, ValidationChecks } from 'langium';
+import { AstUtils, type ValidationAcceptor, type ValidationChecks } from 'langium';
 import type {
     OttAstType, RuleSeparator, SourceFile, MetavarDefn,
     GrammarBlock, GrammarRule, SubruleEntry, SubstitutionEntry,
     FreevarEntry, ParsingDirective,
 } from './generated/ast.js';
 import type { OttServices } from './ott-module.js';
+import { dequote } from './symbols/collect.js';
+import type { OttSymbolIndex } from './symbols/index-service.js';
 
 export function registerValidationChecks(services: OttServices) {
     const registry = services.validation.ValidationRegistry;
@@ -49,6 +51,12 @@ function collectNonterminalNames(root: SourceFile): Set<string> {
 }
 
 export class OttValidator {
+
+    private readonly symbolIndex: OttSymbolIndex;
+
+    constructor(services: OttServices) {
+        this.symbolIndex = services.symbols.SymbolIndex;
+    }
 
     checkRuleSeparatorHasName(sep: RuleSeparator, accept: ValidationAcceptor): void {
         if (!sep.name) {
@@ -109,15 +117,24 @@ export class OttValidator {
         }
     }
 
+    /**
+     * Both names of a `parsing` directive are production names, prefix included
+     * (`t_app left t_app`); ott rejects anything else with "undefined prodname"
+     * (grammar_typecheck.ml `cd_parsing_annotation`). The index's annotation
+     * names hold every production and judgement name of the project, with and
+     * without prefix, so a name ott accepts is never warned about.
+     */
     checkParsingDirective(directive: ParsingDirective, accept: ValidationAcceptor): void {
-        const root = this.findRoot(directive);
-        if (!root) return;
-
-        const nonterminals = collectNonterminalNames(root);
-        if (!nonterminals.has(directive.production)) {
-            accept('warning', `Nonterminal '${directive.production}' is not defined in any grammar block.`, {
-                node: directive, property: 'production',
-            });
+        const document = AstUtils.getDocument(directive);
+        const known = this.symbolIndex.lookup(document.uri).project.annotationNames;
+        for (const property of ['production', 'production2'] as const) {
+            // Absent on a directive the parser recovered from (`parsing t_app`).
+            const name = directive[property] as string | undefined;
+            if (name !== undefined && !known.has(dequote(name))) {
+                accept('warning', `Production '${name}' is not defined in any grammar block.`, {
+                    node: directive, property,
+                });
+            }
         }
     }
 

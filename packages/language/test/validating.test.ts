@@ -98,11 +98,29 @@ describe('Reference validation', () => {
         expect(warns.length).toBeGreaterThanOrEqual(2);
     });
 
-    test('parsing directive references undefined nonterminal', async () => {
-        const doc = await parse("parsing\nt left t");
-        const warns = warnings(doc);
-        expect(warns.length).toBeGreaterThanOrEqual(1);
-        expect(msgText(warns[0])).toContain("'t'");
+    // ott itself: `undefined prodname "t" used in parsing annotation declaration`
+    test('parsing directive names a nonterminal instead of a production', async () => {
+        const doc = await parse("grammar\nt :: t_ ::=\n  | x :: :: var\n  | t t\' :: :: app\n\n" + "parsing\nt left t_app");
+        const warns = warnings(doc).map(msgText);
+        expect(warns).toEqual(["Production 't' is not defined in any grammar block."]);
+    });
+
+    test('parsing directive checks its second production too', async () => {
+        const doc = await parse("grammar\nt :: t_ ::=\n  | x :: :: var\n  | t t\' :: :: app\n\n" + "parsing\nt_app left t_lam");
+        const warns = warnings(doc).map(msgText);
+        expect(warns).toEqual(["Production 't_lam' is not defined in any grammar block."]);
+    });
+
+    // Found by the fuzz suite: validation threw on the missing second name.
+    test('an incomplete parsing directive is a parse error, not a validator crash', async () => {
+        const doc = await parse("parsing\nt_app");
+        expect(doc.parseResult.parserErrors.length).toBeGreaterThan(0);
+        expect(doc.diagnostics?.map(msgText).filter(m => m.startsWith('An error occurred'))).toEqual([]);
+    });
+
+    test('parsing directive over defined productions is not warned about', async () => {
+        const doc = await parse("grammar\nt :: t_ ::=\n  | x :: :: var\n  | t t\' :: :: app\n\n" + "parsing\nt_app left t_app\nt_app <= t_var");
+        expect(warnings(doc).map(msgText)).toEqual([]);
     });
 });
 
