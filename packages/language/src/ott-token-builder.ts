@@ -134,10 +134,10 @@ export class OttTokenBuilder extends DefaultTokenBuilder {
             }
             // Ott names may start with a digit (`:: 1`, `:: 1C`), so ID covers
             // digit-led words while INT is matched first to keep pure-digit runs
-            // usable as `prec` levels and comprehension bounds. Chevrotain takes
-            // the first match, so without a longer-alternative `1C` would split
-            // into INT(`1`) + ID(`C`); LONGER_ALT lets ID win when it reaches
-            // further, which is exactly Ott's `pre_ident`.
+            // usable as comprehension bounds. Chevrotain takes the first match,
+            // so without a longer-alternative `1C` would split into INT(`1`) +
+            // ID(`C`); LONGER_ALT lets ID win when it reaches further, which is
+            // exactly Ott's `pre_ident`.
             const int = vocabulary.find(t => t.name === 'INT');
             const id = vocabulary.find(t => t.name === 'ID');
             if (int && id) {

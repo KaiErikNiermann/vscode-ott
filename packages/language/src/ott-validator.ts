@@ -114,9 +114,9 @@ export class OttValidator {
         if (!root) return;
 
         const nonterminals = collectNonterminalNames(root);
-        if (!nonterminals.has(directive.nonterminal)) {
-            accept('warning', `Nonterminal '${directive.nonterminal}' is not defined in any grammar block.`, {
-                node: directive, property: 'nonterminal',
+        if (!nonterminals.has(directive.production)) {
+            accept('warning', `Nonterminal '${directive.production}' is not defined in any grammar block.`, {
+                node: directive, property: 'production',
             });
         }
     }

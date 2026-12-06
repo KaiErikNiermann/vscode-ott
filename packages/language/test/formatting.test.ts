@@ -311,7 +311,7 @@ describe('Other blocks formatting', () => {
     });
 
     test('parsing directives on new lines', async () => {
-        const result = await expectIdempotent("parsing\nt left");
+        const result = await expectIdempotent("parsing\nt_app left t_app\nt_app <= t_var");
         await expectValidOtt(result);
     });
 

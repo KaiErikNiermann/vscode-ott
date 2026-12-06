@@ -99,7 +99,7 @@ describe('Reference validation', () => {
     });
 
     test('parsing directive references undefined nonterminal', async () => {
-        const doc = await parse("parsing\nt left");
+        const doc = await parse("parsing\nt left t");
         const warns = warnings(doc);
         expect(warns.length).toBeGreaterThanOrEqual(1);
         expect(msgText(warns[0])).toContain("'t'");

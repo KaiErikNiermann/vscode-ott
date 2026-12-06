@@ -288,8 +288,19 @@ describe('Other constructs', () => {
     });
 
     test('parse parsing directives', async () => {
-        const doc = await parse('parsing\nt left');
+        const doc = await parse('parsing\nt_app left t_app\nt_app right t_var\nt_app non t_app\nP_tuple <= P_construct');
         expectNoErrors(doc);
+    });
+
+    // Ott's parsing_annotation (grammar_parser.mly:560) takes exactly
+    // `prodname (left|right|non|<=) prodname`; ott 0.34 rejects each of these.
+    test.each([
+        ['a missing second production', 'parsing\nt_app left'],
+        ['`nonassoc`, which ott spells `non`', 'parsing\nt_app nonassoc t_app'],
+        ['a `prec` level, which ott has no syntax for', 'parsing\nt_app prec 1'],
+    ])('reject a parsing directive with %s', async (_what, text) => {
+        const doc = await parse(text);
+        expect(doc.parseResult.parserErrors.length).toBeGreaterThan(0);
     });
 
     test('parse comments', async () => {

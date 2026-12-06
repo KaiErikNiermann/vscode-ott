@@ -197,7 +197,7 @@ HomString:
     value=(ID | ELEMENT_STRING | INT | NAMESPACE_PREFIX | ',' | '|' | '.' | '/' | '<' | '>' | '{' | '}' | '::' | '::=' | '</' | '/>' | '//'
         | '(+' | '+)' | '<::'
         | 'by' | 'grammar' | 'metavar' | 'indexvar' | 'defns' | 'defn' | 'embed' | 'subrules'
-        | 'substitutions' | 'freevars' | 'parsing' | 'single' | 'multiple' | 'left' | 'right' | 'nonassoc' | 'prec' | 'com' | 'fun' | 'homs' | '<=');
+        | 'substitutions' | 'freevars' | 'parsing' | 'single' | 'multiple' | 'left' | 'right' | 'non' | 'com' | 'fun' | 'homs' | '<=');
 
 HomDots:
     value=DotKind;
@@ -211,7 +211,7 @@ HomInnerElement:
 HomInnerString:
     value=(ID | ELEMENT_STRING | INT | NAMESPACE_PREFIX | ',' | '|' | '.' | '/' | '<' | '>' | '{' | '}'
         | 'by' | 'grammar' | 'metavar' | 'indexvar' | 'defns' | 'defn' | 'embed' | 'subrules'
-        | 'substitutions' | 'freevars' | 'parsing' | 'single' | 'multiple' | 'left' | 'right' | 'nonassoc' | 'prec' | 'com' | 'fun' | 'homs' | '<=');
+        | 'substitutions' | 'freevars' | 'parsing' | 'single' | 'multiple' | 'left' | 'right' | 'non' | 'com' | 'fun' | 'homs' | '<=');
 
 HomInnerDots:
     value=DotKind;
@@ -295,13 +295,18 @@ FreevarEntry:
 ParsingBlock:
     'parsing' directives+=ParsingDirective+;
 
+// Ott's `parsing_annotation` (grammar_parser.mly:560-561) is
+//     ident_desc parsing_annotation_type ident_desc
+// with both names required, and both must be production names
+// (grammar_typecheck.ml `cd_parsing_annotation`).
 ParsingDirective:
-    nonterminal=Name (('prec' level=INT) | assoc=AssocKind nonterminal2=Name?);
+    production=Name assoc=AssocKind production2=Name;
 
-// `<=` is Ott's precedence-ordering directive (`P_tuple <= P_construct`); it
-// shares this production with the associativity keywords.
+// Ott's `parsing_annotation_type` (grammar_parser.mly:543-547): `<=` is the
+// precedence-ordering directive (`P_tuple <= P_construct`), the others are
+// associativity.
 AssocKind returns string:
-    'left' | 'right' | 'nonassoc' | '<=';
+    'left' | 'right' | 'non' | '<=';
 
 // ──────────────────────────────────────
 // String with homomorphism description
@@ -351,9 +356,9 @@ terminal NAMESPACE_PREFIX: /'[^'\s]*'/;
 // and `:: 1C` are all real production names in the corpus. ID is that set.
 //
 // INT is declared first so a pure-digit run still lexes as INT (comprehension
-// bounds and `prec` levels need it); OttTokenBuilder gives INT a LONGER_ALT of
-// ID so a digit-led name continuing into letters (`1C`) wins as one ID rather
-// than splitting into INT + ID.
+// bounds need it); OttTokenBuilder gives INT a LONGER_ALT of ID so a digit-led
+// name continuing into letters (`1C`) wins as one ID rather than splitting into
+// INT + ID.
 terminal INT: /\d+/;
 terminal ID: /[a-zA-Z_0-9][\w']*/;
 // Matches any non-whitespace run excluding , . / < > { } (so that // </ /> .. {{ }} split correctly).

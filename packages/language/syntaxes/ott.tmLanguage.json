@@ -89,7 +89,7 @@
     },
     "keyword-control": {
       "name": "keyword.control.ott",
-      "match": "\\b(by|IN|single|multiple|left|right|nonassoc|prec)\\b"
+      "match": "\\b(by|IN|single|multiple|left|right|non)\\b"
     },
     "hom-tex-math": {
       "name": "meta.homomorphism.ott",
