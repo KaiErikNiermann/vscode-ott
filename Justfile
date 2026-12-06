@@ -22,6 +22,10 @@ lint: install
 test: install
     pnpm test
 
+# Run the grammar fuzz suite longer than `just test` does (seed=random for a fresh seed)
+fuzz runs="2000" seed="20261204": build
+    LANGIUM_FUZZ_RUNS="{{ runs }}" LANGIUM_FUZZ_SEED="{{ seed }}" pnpm --filter ott-language exec vitest run test/fuzz.test.ts
+
 # Run the end-to-end suites: the server over stdio, then the extension in VS Code
 e2e: build
     pnpm test:lsp

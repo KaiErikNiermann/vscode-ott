@@ -127,6 +127,9 @@ importers:
       langium-cli:
         specifier: ~4.4.1
         version: 4.4.1
+      langium-fuzz:
+        specifier: file:vendor/langium-fuzz-0.1.0.tgz
+        version: file:packages/language/vendor/langium-fuzz-0.1.0.tgz(fast-check@4.11.0)(langium@4.4.2)(vitest@5.1.2(@types/node@26.6.11)(vite@6.4.1(@types/node@26.6.11)(yaml@2.9.1)))
       vitest:
         specifier: ~5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@6.4.1(@types/node@26.6.11)(yaml@2.9.1))
@@ -1194,6 +1197,10 @@ packages:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
 
+  fast-check@4.11.0:
+    resolution: {integrity: sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA==}
+    engines: {node: '>=12.17.0'}
+
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
@@ -1482,6 +1489,18 @@ packages:
     engines: {node: ^22.22.2 || ^24.15.0 || >=26, npm: '>=10.2.3'}
     hasBin: true
 
+  langium-fuzz@file:packages/language/vendor/langium-fuzz-0.1.0.tgz:
+    resolution: {integrity: sha512-8Ngvlb6LNN3F6Mh8lRD+UFVq7zE/tMc9KK5fEdPzcjyvqk6T6vq5H9dz2QmZWX5t7gAUmsnUDUiaZWe3I2fORg==, tarball: file:packages/language/vendor/langium-fuzz-0.1.0.tgz}
+    version: 0.1.0
+    engines: {node: ^22.22.2 || ^24.15.0 || >=26}
+    peerDependencies:
+      fast-check: ^4.11.0
+      langium: ^4.4.2
+      vitest: ^5.1.2
+    peerDependenciesMeta:
+      vitest:
+        optional: true
+
   langium-railroad@4.4.0:
     resolution: {integrity: sha512-5dZINWslRqUkQaVtn+45SdZyOZ2+LwBGrzWKbRkVf76IZPCRTBzbmNYaCFW09Nwl5dMmv+iQvwkUwViljN0hvg==}
 
@@ -1692,6 +1711,9 @@ packages:
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
+
+  pure-rand@8.4.2:
+    resolution: {integrity: sha512-vvuOGgcuPJAirlHvuQw1TrOiw7ptaIXXmIbNuiNOY6lNGJJH49PQ1Kj4nd783nPdQhQdicgOjVI2yI/9BD6/Ng==}
 
   qified@0.10.1:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
@@ -3153,6 +3175,10 @@ snapshots:
 
   expect-type@1.4.0: {}
 
+  fast-check@4.11.0:
+    dependencies:
+      pure-rand: 8.4.2
+
   fast-deep-equal@3.1.3: {}
 
   fast-glob@3.3.3:
@@ -3407,6 +3433,16 @@ snapshots:
       langium-railroad: 4.4.0
       lodash: 4.18.1
 
+  langium-fuzz@file:packages/language/vendor/langium-fuzz-0.1.0.tgz(fast-check@4.11.0)(langium@4.4.2)(vitest@5.1.2(@types/node@26.6.11)(vite@6.4.1(@types/node@26.6.11)(yaml@2.9.1))):
+    dependencies:
+      '@eslint-community/regexpp': 4.12.4
+      fast-check: 4.11.0
+      langium: 4.4.2
+      vscode-languageserver-textdocument: 1.0.16
+      vscode-languageserver-types: 3.18.6
+    optionalDependencies:
+      vitest: 5.1.2(@types/node@26.6.11)(vite@6.4.1(@types/node@26.6.11)(yaml@2.9.1))
+
   langium-railroad@4.4.0:
     dependencies:
       langium: 4.4.2
@@ -3640,6 +3676,8 @@ snapshots:
       once: 1.4.0
 
   punycode@2.3.1: {}
+
+  pure-rand@8.4.2: {}
 
   qified@0.10.1:
     dependencies:

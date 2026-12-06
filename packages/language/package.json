@@ -44,6 +44,7 @@
         "@types/node": "~26.6.11",
         "chevrotain": "~13.2.0",
         "langium-cli": "~4.4.1",
+        "langium-fuzz": "file:vendor/langium-fuzz-0.1.0.tgz",
         "vitest": "~5.1.2",
         "vscode-oniguruma": "~2.0.1",
         "vscode-textmate": "~9.3.2"
