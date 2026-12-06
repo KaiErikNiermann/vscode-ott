@@ -20,3 +20,6 @@ packages/extension/icons/
 
 # Local records of upstream bugs
 .upstream-issues/
+
+# Local working log
+LOG.md
