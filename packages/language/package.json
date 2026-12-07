@@ -47,7 +47,7 @@
         "langium-fuzz": "file:vendor/langium-fuzz-0.1.0.tgz",
         "vitest": "~5.1.2",
         "vscode-oniguruma": "~2.0.1",
-        "vscode-textmate": "~9.3.2"
+        "vscode-textmate": "~9.4.0"
     },
     "volta": {
         "node": "22.20.0"
