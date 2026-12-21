@@ -47,8 +47,8 @@ importers:
         specifier: ~15.1.0
         version: 15.1.0
       langium:
-        specifier: ~4.4.2
-        version: 4.4.2
+        specifier: ~4.5.0
+        version: 4.5.0
       ott-language:
         specifier: workspace:*
         version: link:../language
@@ -60,17 +60,17 @@ importers:
   packages/extension:
     dependencies:
       langium:
-        specifier: ~4.4.2
-        version: 4.4.2
+        specifier: ~4.5.0
+        version: 4.5.0
       ott-language:
         specifier: workspace:*
         version: link:../language
       vscode-languageclient:
-        specifier: ~10.1.2
-        version: 10.1.2
+        specifier: ~12.0.0
+        version: 12.0.0
       vscode-languageserver:
-        specifier: ~10.1.2
-        version: 10.1.2
+        specifier: ~11.0.2
+        version: 11.0.2
     devDependencies:
       '@types/mocha':
         specifier: ~10.0.10
@@ -106,8 +106,8 @@ importers:
   packages/language:
     dependencies:
       langium:
-        specifier: ~4.4.2
-        version: 4.4.2
+        specifier: ~4.5.0
+        version: 4.5.0
       smol-toml:
         specifier: ^1.9.1
         version: 1.9.1
@@ -115,8 +115,8 @@ importers:
         specifier: ^5.9.2
         version: 5.9.2
       vscode-languageserver:
-        specifier: ~10.1.2
-        version: 10.1.2
+        specifier: ~11.0.2
+        version: 11.0.2
     devDependencies:
       '@types/node':
         specifier: ~26.6.12
@@ -129,7 +129,7 @@ importers:
         version: 4.5.0
       langium-fuzz:
         specifier: file:vendor/langium-fuzz-0.1.0.tgz
-        version: file:packages/language/vendor/langium-fuzz-0.1.0.tgz(fast-check@4.11.0)(langium@4.4.2)(vitest@5.1.2(@types/node@26.6.12)(vite@6.4.1(@types/node@26.6.12)(yaml@2.9.1)))
+        version: file:packages/language/vendor/langium-fuzz-0.1.0.tgz(fast-check@4.11.0)(langium@4.5.0)(vitest@5.1.2(@types/node@26.6.12)(vite@6.4.1(@types/node@26.6.12)(yaml@2.9.1)))
       vitest:
         specifier: ~5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@6.4.1(@types/node@26.6.12)(yaml@2.9.1))
@@ -901,10 +901,6 @@ packages:
     resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
     engines: {node: 20 || >=22}
 
-  brace-expansion@5.1.4:
-    resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
-    engines: {node: 20 || >=22}
-
   brace-expansion@5.1.6:
     resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
@@ -967,13 +963,8 @@ packages:
   character-entities-html4@2.1.0:
     resolution: {integrity: sha512-1v7fgQRj6hnSwFpq1Eu0ynr/CDEw0rXo2B61qXrLNdHZmPKgb7fqS1a2JwF0rISo9q77jDI8VMEHoApn8qDoZA==}
 
-  chevrotain-allstar@0.5.0:
-    resolution: {integrity: sha512-KV7jVd28Qp4Kg9Ovhwlx5vyucoQxqxB22DLpxqRR2YDsHUHirr/NHAHx5bYk+bhJCD88xrLvOrfjlrrZRVa2Mg==}
-    peerDependencies:
-      chevrotain: ^13.0.0
-
-  chevrotain-allstar@0.5.1:
-    resolution: {integrity: sha512-T8eDwEa7Y0RwfXBhXqo6Jfl9Rjhyf3ELmXrU4ROpOsR7FBqxhROM0v4/vlbu6Rm1IWHOAIJUbBe/NqmrpChEZQ==}
+  chevrotain-allstar@0.5.2:
+    resolution: {integrity: sha512-e+t3JACV4N5OdGIxv8iMedJV1Z+c4rYQmWVuqcCtNifHPO9YCUeoSxtbE8YGS5klX+lJ8/OgPq3YzL4ff/qhug==}
     peerDependencies:
       chevrotain: ^13.0.0
 
@@ -1466,10 +1457,6 @@ packages:
 
   langium-railroad@4.5.0:
     resolution: {integrity: sha512-F4GfunGlmfX9+bux7ikTZ9M2dJBXjcJhwvrHAenXjl4QkGfldVCgLK0q01M3MWvDYoLiSmaaSv5mPqupYe1T+A==}
-
-  langium@4.4.2:
-    resolution: {integrity: sha512-vnpUUwxUHK7rUUs3jLlP38rfCJE0WHP+CKnpdaAJoYZi6Cu3MEfI3q15Iz0FOyIYrXZHWSuvZMPbgDoJfaqKXw==}
-    engines: {node: ^22.22.2 || ^24.15.0 || >=26, npm: '>=10.2.3'}
 
   langium@4.5.0:
     resolution: {integrity: sha512-qj8VmrLLln2nAswh0YMKO4SN6z1Czr6EEdKlS4KWoQ8ljcD4xIJ7NVHCUzMuEq2i1KO7JmSkqW31WIxBVKuAQg==}
@@ -2034,49 +2021,22 @@ packages:
       jsdom:
         optional: true
 
-  vscode-jsonrpc@10.0.0:
-    resolution: {integrity: sha512-USSfxg0vDIpTQqlQBGxF3mBARyoS8cU7LHLpbYNh6dOJt32dlskxPWB0Irrh5TllTmyf7oNLAvqDqzklbwwnpA==}
-    engines: {node: '>=14.17.0'}
-
   vscode-jsonrpc@10.0.2:
     resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
     engines: {node: '>=14.17.0'}
 
-  vscode-jsonrpc@9.0.3:
-    resolution: {integrity: sha512-qETYf9PCl1lVfwR+oBmMfc4vP2nqLNA35ABxorw3j06+xlKRgDVxbLgKm4Y/xPL0YWdeDjLoI4ImICIT3nB0zQ==}
-    engines: {node: '>=14.0.0'}
-
-  vscode-languageclient@10.1.2:
-    resolution: {integrity: sha512-cOv5SMvtAhfVeo5m2r9L2rVHAD0J5CFOsmvH1WgNmPaI61VYjJNc3XUDLOKeFSDtWoAXIEoK6KetuBEL/3hErg==}
+  vscode-languageclient@12.0.0:
+    resolution: {integrity: sha512-lDxVFl/sr++Mf/v9oY9Kh9Ihh+241zkVijtjJ1Q9w4QSeOkjojKO3Teg5bNPWHZU1zXbaI9/OTcajYjDZUWPEA==}
     engines: {vscode: ^1.91.0}
-
-  vscode-languageserver-protocol@3.18.4:
-    resolution: {integrity: sha512-CCXbyr99dafRJzJH/0Ryk7ly5T8XPmSR0//OuF2w4m+9JiOin7zcAT5iET8GRE7Z9taFBejb3GbM0a0mbjdbrg==}
-
-  vscode-languageserver-protocol@3.18.5:
-    resolution: {integrity: sha512-FW4fBMzZ99N8xeob4py0l050wgCoRgTpEq5Xcsb9lM1bc29UKGR/wSV+4knaqFxssFHajy7OzNiKP/m3U1ZEuA==}
 
   vscode-languageserver-protocol@3.18.7:
     resolution: {integrity: sha512-5oItSZDTTehe0zXzwJCFUMso6RfUb2FWVTFfQxAesV3nTbkY1hjW3O6q8872M9TACEXFcALaU5xU37sGudYI8g==}
 
-  vscode-languageserver-textdocument@1.0.15:
-    resolution: {integrity: sha512-Gsfr9S8LU3S6885cS+NaleasJ0n3V5y/SOTqHCifQiXWFw3G9w9/YItDfwHrlCz+dSZWWZ8ilYVMcJe7Sz7Sxw==}
-
   vscode-languageserver-textdocument@1.0.16:
     resolution: {integrity: sha512-qeNEuOi9a3qkqRf7Gfez2WL2VwlBTLCNekHBGO9kxPVUp9XuY15yfTJ9jwvOwKI0I2MhUUfZq95NSp+LK1CLQg==}
 
-  vscode-languageserver-types@3.18.4:
-    resolution: {integrity: sha512-nQsacoiijvl0fRf2q28uFDrAVwRhdCa3QveiF7/CX0r18mLR5FU/1WskSsCKOjmEbtteKUnY8x8Yzxop+k0zwg==}
-
-  vscode-languageserver-types@3.18.5:
-    resolution: {integrity: sha512-kPd6+JQNz3HMJvjKlqUxERSlZHAntl/aGpsk7ImwIh0ewDKDcjgAEyVSYciPiOJD3ftbK9IrfiqUeTZLSbCizw==}
-
   vscode-languageserver-types@3.18.6:
     resolution: {integrity: sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA==}
-
-  vscode-languageserver@10.1.2:
-    resolution: {integrity: sha512-pXPWde3RytdeBVEs6PulOOT5OpeXC5GkWRpcT11f5rNn41jviQsAYPyAqJ/0oVGETQLKPJtYbHNiMPlfLb0NTQ==}
-    hasBin: true
 
   vscode-languageserver@11.0.2:
     resolution: {integrity: sha512-H9kpIzliLfhF+zWpixEQErHqcLzu2dC4iWL4Wdvls0WVWRfsEABntsAInZvJ8eikmftjIeQiASWgR9Gt/2eGuQ==}
@@ -2087,9 +2047,6 @@ packages:
 
   vscode-textmate@9.4.1:
     resolution: {integrity: sha512-E783VjU3LhOf9CPCZno+lL/zLtLJzFCBaCXobHiOW1Z6PdWeW0RQy3StXtuEUWyklSbXj2e623EOe7utDmQGOg==}
-
-  vscode-uri@3.1.0:
-    resolution: {integrity: sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ==}
 
   vscode-uri@3.2.0:
     resolution: {integrity: sha512-m2gXo3bn0G1kT9InzMf07fTbqMbGtyckj3bH5ktLO+1Ssv+yiATZ4dhwaQv9UZWxJh6E9IFGnQyjgWVDWVBDrg==}
@@ -2725,10 +2682,6 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
-  brace-expansion@5.1.4:
-    dependencies:
-      balanced-match: 4.0.4
-
   brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
@@ -2787,12 +2740,7 @@ snapshots:
 
   character-entities-html4@2.1.0: {}
 
-  chevrotain-allstar@0.5.0(chevrotain@13.2.0):
-    dependencies:
-      chevrotain: 13.2.0
-      lodash-es: 4.18.1
-
-  chevrotain-allstar@0.5.1(chevrotain@13.2.0):
+  chevrotain-allstar@0.5.2(chevrotain@13.2.0):
     dependencies:
       chevrotain: 13.2.0
       lodash-es: 4.18.1
@@ -3338,11 +3286,11 @@ snapshots:
       langium-railroad: 4.5.0
       lodash: 4.18.1
 
-  langium-fuzz@file:packages/language/vendor/langium-fuzz-0.1.0.tgz(fast-check@4.11.0)(langium@4.4.2)(vitest@5.1.2(@types/node@26.6.12)(vite@6.4.1(@types/node@26.6.12)(yaml@2.9.1))):
+  langium-fuzz@file:packages/language/vendor/langium-fuzz-0.1.0.tgz(fast-check@4.11.0)(langium@4.5.0)(vitest@5.1.2(@types/node@26.6.12)(vite@6.4.1(@types/node@26.6.12)(yaml@2.9.1))):
     dependencies:
       '@eslint-community/regexpp': 4.12.4
       fast-check: 4.11.0
-      langium: 4.4.2
+      langium: 4.5.0
       vscode-languageserver-textdocument: 1.0.16
       vscode-languageserver-types: 3.18.6
     optionalDependencies:
@@ -3353,22 +3301,11 @@ snapshots:
       langium: 4.5.0
       railroad-diagrams: 1.0.0
 
-  langium@4.4.2:
-    dependencies:
-      '@chevrotain/regexp-to-ast': 13.2.0
-      chevrotain: 13.2.0
-      chevrotain-allstar: 0.5.0(chevrotain@13.2.0)
-      vscode-languageserver: 10.1.2
-      vscode-languageserver-protocol: 3.18.5
-      vscode-languageserver-textdocument: 1.0.16
-      vscode-languageserver-types: 3.18.5
-      vscode-uri: 3.1.0
-
   langium@4.5.0:
     dependencies:
       '@chevrotain/regexp-to-ast': 13.2.0
       chevrotain: 13.2.0
-      chevrotain-allstar: 0.5.1(chevrotain@13.2.0)
+      chevrotain-allstar: 0.5.2(chevrotain@13.2.0)
       vscode-languageserver: 11.0.2
       vscode-languageserver-protocol: 3.18.7
       vscode-languageserver-textdocument: 1.0.16
@@ -3422,7 +3359,7 @@ snapshots:
 
   minimatch@10.2.6:
     dependencies:
-      brace-expansion: 5.1.4
+      brace-expansion: 5.1.6
 
   minimatch@11.0.20:
     dependencies:
@@ -3871,47 +3808,23 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vscode-jsonrpc@10.0.0: {}
-
   vscode-jsonrpc@10.0.2: {}
 
-  vscode-jsonrpc@9.0.3: {}
-
-  vscode-languageclient@10.1.2:
+  vscode-languageclient@12.0.0:
     dependencies:
-      minimatch: 10.2.6
-      semver: 7.8.5
-      vscode-languageserver-protocol: 3.18.4
-      vscode-languageserver-textdocument: 1.0.15
-
-  vscode-languageserver-protocol@3.18.4:
-    dependencies:
-      vscode-jsonrpc: 9.0.3
-      vscode-languageserver-types: 3.18.4
-
-  vscode-languageserver-protocol@3.18.5:
-    dependencies:
-      vscode-jsonrpc: 10.0.0
-      vscode-languageserver-types: 3.18.5
+      minimatch: 11.0.20
+      semver: 7.8.6
+      vscode-languageserver-protocol: 3.18.7
+      vscode-languageserver-textdocument: 1.0.16
 
   vscode-languageserver-protocol@3.18.7:
     dependencies:
       vscode-jsonrpc: 10.0.2
       vscode-languageserver-types: 3.18.6
 
-  vscode-languageserver-textdocument@1.0.15: {}
-
   vscode-languageserver-textdocument@1.0.16: {}
 
-  vscode-languageserver-types@3.18.4: {}
-
-  vscode-languageserver-types@3.18.5: {}
-
   vscode-languageserver-types@3.18.6: {}
-
-  vscode-languageserver@10.1.2:
-    dependencies:
-      vscode-languageserver-protocol: 3.18.4
 
   vscode-languageserver@11.0.2:
     dependencies:
@@ -3920,8 +3833,6 @@ snapshots:
   vscode-oniguruma@2.0.1: {}
 
   vscode-textmate@9.4.1: {}
-
-  vscode-uri@3.1.0: {}
 
   vscode-uri@3.2.0: {}
 

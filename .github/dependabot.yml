@@ -18,11 +18,13 @@ updates:
           - patch
     ignore:
       # The LSP stack version is dictated by langium, which pins it at PATCH level
-      # (4.3.1 -> vscode-languageserver@~10.0.1, protocol ~3.18, jsonrpc ~9). The
+      # (4.5.0 -> vscode-languageserver@~11.0.2, protocol ~3.18.7, jsonrpc 10). The
       # extension passes its connection into langium's service factory, so a duplicate
       # LSP version makes the `_Connection`/protocol/jsonrpc types diverge and the build
-      # fails. Because langium's range is patch-only, even a MINOR bump (e.g. 10.0 -> 10.1)
-      # breaks it — so ignore minor+major and only move these by hand when langium upgrades.
+      # fails. Because langium's range is patch-only, even a MINOR bump (e.g. 11.0 -> 11.1)
+      # breaks it, so ignore minor+major and only move these by hand when langium upgrades.
+      # vscode-languageclient has its own major: take the one released with that server
+      # (server 11.0.2 -> client 12.0.0, both on protocol 3.18.7).
       - dependency-name: vscode-languageserver
         update-types:
           - version-update:semver-major
