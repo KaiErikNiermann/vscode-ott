@@ -42,7 +42,7 @@
     },
     "devDependencies": {
         "@types/node": "~26.6.12",
-        "chevrotain": "~13.3.0",
+        "chevrotain": "~13.4.0",
         "langium-cli": "~4.5.0",
         "langium-fuzz": "file:vendor/langium-fuzz-0.1.0.tgz",
         "vitest": "~5.1.2",
